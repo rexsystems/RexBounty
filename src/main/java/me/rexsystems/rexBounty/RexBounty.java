@@ -12,11 +12,14 @@ import me.rexsystems.rexBounty.menu.MenuListener;
 import me.rexsystems.rexBounty.papi.RexBountyPlaceholders;
 import me.rexsystems.rexBounty.util.SchedulerUtils;
 import org.bukkit.command.PluginCommand;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 
 public final class RexBounty extends JavaPlugin {
+
+    private static final int BSTATS_PLUGIN_ID = 36002;
 
     private static final long EXPIRY_CHECK_TICKS = 20L * 60L;
 
@@ -60,6 +63,7 @@ public final class RexBounty extends JavaPlugin {
             }
         }, 20L);
 
+        new Metrics(this, BSTATS_PLUGIN_ID);
         getLogger().info("RexBounty enabled with " + bounties.count() + " open bounties.");
     }
 
