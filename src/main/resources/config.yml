@@ -1,0 +1,155 @@
+config-version: 1
+
+settings:
+  enabled: true
+  # short = 1.5K / 2.3M, full = 1,500 / 2,300,000
+  number-format: short
+  # How money looks in messages. {amount} is the formatted number.
+  currency-format: "${amount}"
+  # Name shown instead of a player who placed money anonymously.
+  anonymous-name: "Anonymous"
+  # Lines shown by /bounty top
+  top-size: 10
+
+placing:
+  min-amount: 100
+  # 0 = no limit
+  max-amount: 0
+  # Highest total one player can carry. 0 = no limit
+  max-total: 0
+  # Charged on top of the amount. A 1000 bounty with 5% tax costs the placer 1050.
+  tax-percent: 0
+  cooldown-seconds: 30
+  # Allow bounties on players who are offline (they must have joined before).
+  allow-offline-targets: true
+  # Let players add -anon to hide their name. Also needs rexbounty.anonymous.
+  allow-anonymous: true
+
+claiming:
+  # Taken from the bounty before the killer is paid.
+  tax-percent: 0
+  # Worlds where a kill does not collect a bounty.
+  disabled-worlds: []
+
+anti-abuse:
+  # Block placing and collecting between players who share an IP address.
+  same-ip: true
+  # A player who put money on the target can't collect that bounty.
+  block-contributor-claims: true
+
+expiry:
+  # A bounty nobody added to for this many hours is removed. 0 = never.
+  hours: 0
+  # Give the money back to everyone who placed it when a bounty expires.
+  refund: true
+
+removal:
+  # /bounty remove gives the money back unless you add "norefund".
+  refund-by-default: true
+
+broadcast:
+  # Tell the whole server when a bounty is placed. Smaller bounties only tell the target.
+  place: true
+  place-min-amount: 1000
+  claim: true
+  expire: false
+  # Tell the target when someone puts money on them.
+  notify-target: true
+
+menu:
+  title: "<dark_gray>Bounties <gray>({page}/{pages})"
+  rows: 6
+  filler: BLACK_STAINED_GLASS_PANE
+  head-name: "<gold>{target}"
+  head-lore:
+    - "<gray>Bounty: <green>{amount}"
+    - "<gray>Placed by <white>{contributors} <gray>player(s)"
+    - "<gray>Top payer: <white>{top}"
+    - "<gray>Rank: <yellow>#{rank}"
+    - ""
+    - "<dark_gray>Click to see details"
+  previous-slot: 45
+  previous-material: ARROW
+  previous-name: "<yellow>Previous page"
+  next-slot: 53
+  next-material: ARROW
+  next-name: "<yellow>Next page"
+  close-slot: 49
+  close-material: BARRIER
+  close-name: "<red>Close"
+  empty-slot: 22
+  empty-material: PAPER
+  empty-name: "<gray>No bounties right now"
+
+# Use vanilla sound keys, for example entity.player.levelup
+sounds:
+  place:
+    enabled: true
+    sound: block.note_block.pling
+    volume: 1.0
+    pitch: 1.4
+  targeted:
+    enabled: true
+    sound: entity.wither.spawn
+    volume: 0.4
+    pitch: 1.6
+  claim:
+    enabled: true
+    sound: entity.player.levelup
+    volume: 1.0
+    pitch: 1.0
+
+messages:
+  prefix: "<dark_gray>[<gold>Bounty</gold>]</dark_gray> "
+  help-header: "<prefix><white>RexBounty"
+  help:
+    - "<gray>/bounty <dark_gray>- <gray>open the bounty list"
+    - "<gray>/bounty set <player> <amount> [-anon] <dark_gray>- <gray>put money on a player"
+    - "<gray>/bounty check <player> <dark_gray>- <gray>see a player's bounty"
+    - "<gray>/bounty top <dark_gray>- <gray>highest bounties"
+    - "<gray>/bounty stats [player] <dark_gray>- <gray>bounty stats"
+  help-admin:
+    - "<gray>/bounty remove <player> [norefund] <dark_gray>- <gray>remove a bounty"
+    - "<gray>/bounty reload <dark_gray>- <gray>reload the config"
+  no-permission: "<prefix><red>You don't have permission to do that."
+  players-only: "<prefix><red>Only a player can do that."
+  disabled: "<prefix><red>Bounties are turned off."
+  reload: "<prefix><green>RexBounty reloaded."
+  economy-missing: "<prefix><red>No economy found. Install Vault and an economy plugin."
+  unknown-player: "<prefix><red>No player called <white>{player}<red> has joined this server."
+  target-offline: "<prefix><red>{player} has to be online to get a bounty."
+  usage-set: "<prefix><gray>Use <white>/bounty set <player> <amount> [-anon]<gray>."
+  usage-check: "<prefix><gray>Use <white>/bounty check <player><gray>."
+  usage-remove: "<prefix><gray>Use <white>/bounty remove <player> [norefund]<gray>."
+  invalid-amount: "<prefix><red>{input} is not a valid amount. Try 500, 2.5k or 1m."
+  self: "<prefix><red>You can't put a bounty on yourself."
+  exempt: "<prefix><red>{player} can't have a bounty."
+  same-ip: "<prefix><red>You can't place a bounty on someone who shares your connection."
+  too-low: "<prefix><red>The lowest bounty is {min}."
+  too-high: "<prefix><red>The highest bounty you can place at once is {max}."
+  total-too-high: "<prefix><red>{player} can carry at most {max}. You can add up to {left}."
+  cooldown: "<prefix><red>Wait {seconds}s before placing another bounty."
+  not-enough-money: "<prefix><red>You need {cost} for that bounty."
+  anonymous-not-allowed: "<prefix><red>You can't place anonymous bounties."
+  placed: "<prefix><gray>You put <green>{amount}</green> on <white>{target}<gray>. Their bounty is now <green>{total}<gray>."
+  placed-tax: "<prefix><gray>You put <green>{amount}</green> on <white>{target}<gray> and paid <white>{tax}</white> tax. Their bounty is now <green>{total}<gray>."
+  targeted: "<prefix><red>{placer} put <green>{amount}</green> on your head. Your bounty is now <green>{total}<red>."
+  broadcast-place: "<prefix><white>{placer} <gray>put <green>{amount}</green> on <white>{target}<gray>. Total: <green>{total}"
+  broadcast-claim: "<prefix><white>{killer} <gray>killed <white>{target} <gray>and collected <green>{payout}<gray>!"
+  broadcast-expire: "<prefix><gray>The bounty on <white>{target} <gray>expired."
+  claimed: "<prefix><green>You collected {payout} for killing {target}."
+  claim-blocked-contributor: "<prefix><gray>You helped pay for the bounty on <white>{target}<gray>, so you can't collect it."
+  claim-blocked-ip: "<prefix><gray>You share a connection with <white>{target}<gray>, so the bounty stays."
+  claim-world: "<prefix><gray>Bounties can't be collected in this world."
+  claim-failed: "<prefix><red>The bounty on {target} could not be paid out. It is still open."
+  check-none: "<prefix><white>{target} <gray>has no bounty."
+  check-header: "<prefix><white>{target} <gray>has a bounty of <green>{total}<gray> (rank #{rank})."
+  check-line: "<dark_gray> - <white>{name}<gray>: <green>{amount}"
+  top-header: "<prefix><white>Top bounties"
+  top-line: "<yellow>#{rank} <white>{target} <dark_gray>- <green>{amount}"
+  top-empty: "<prefix><gray>There are no bounties right now."
+  stats: "<prefix><white>{player}<gray>: collected <white>{claimed}<gray> for <green>{earned}<gray>, placed <green>{placed}<gray>, killed for a bounty <white>{deaths}<gray> time(s). Current bounty: <green>{current}"
+  removed: "<prefix><gray>Removed the bounty on <white>{target}<gray> ({amount})."
+  removed-refund: "<prefix><gray>Removed the bounty on <white>{target}<gray> and refunded {amount}."
+  remove-none: "<prefix><gray>{target} has no bounty."
+  refunded: "<prefix><gray>You got <green>{amount}</green> back from the bounty on <white>{target}<gray>."
