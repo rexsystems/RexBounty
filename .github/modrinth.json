@@ -1,0 +1,10 @@
+{
+  "title": "RexBounty",
+  "slug": "rexbounty",
+  "summary": "Player bounties for Paper, Purpur and Folia. Put Vault money on someone's head; bounties stack and the killer collects the whole pot.",
+  "categories": [
+    "economy",
+    "social"
+  ],
+  "min_game_version": "1.21"
+}
