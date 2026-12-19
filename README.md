@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexBounty logo" width="128">
+</p>
+
 # RexBounty
 
 Player bounties for Paper, Purpur, and Folia. Put Vault money on someone's head with `/bounty set`. Bounties from different players stack, and whoever kills the target collects the whole pot.
