@@ -1,0 +1,26 @@
+{
+  "name": "RexBounty",
+  "repo": "rexsystems/RexBounty",
+  "description": "Put money on other players' heads and collect it by killing them",
+  "category": "economy",
+  "keywords": [
+    "bounty",
+    "pvp",
+    "economy",
+    "vault"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
